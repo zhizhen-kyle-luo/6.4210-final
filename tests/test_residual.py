@@ -38,7 +38,8 @@ def hole_frame_rotation(env):
 
 
 def rotation_deg(q):
-    return torch.rad2deg(2 * torch.acos(torch.clamp(q[0].abs(), max=1.0))).item()
+    # atan2, not acos of w: near w = 1 float32 acos is off by up to 2.5e-3 deg at 1 deg
+    return torch.rad2deg(2 * torch.atan2(q[1:].norm(), q[0].abs())).item()
 
 
 @pytest.mark.parametrize("r", [0.0, 0.002, 0.004, 0.006])
