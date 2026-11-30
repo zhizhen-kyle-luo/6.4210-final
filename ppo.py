@@ -22,6 +22,7 @@ from mani_skill.utils import gym_utils
 from mani_skill.utils.wrappers.flatten import FlattenActionSpaceWrapper
 from mani_skill.utils.wrappers.record import RecordEpisode
 from mani_skill.vector.wrappers.gymnasium import ManiSkillVectorEnv
+import cuda_array_cache  # noqa: F401  stops a host memory leak in ManiSkill's GPU state access
 
 import noisy_env  # registers PegInsertionSideNoisy-v1
 from start_pool import StartPoolWrapper
