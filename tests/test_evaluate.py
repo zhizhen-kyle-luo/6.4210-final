@@ -90,3 +90,30 @@ def test_classical_inserts_with_true_hole_pose():
     results = evaluate.evaluate("classical", STARTS, [0.0], num_envs=1, sim_backend="physx_cpu",
                                 max_steps=100, seed=0, limit=3)
     assert results["sweep"][0]["success_once"] == 1.0
+
+
+class RandomPolicy:
+    """stands in for a diffusion policy: its actions come from torch's global rng"""
+    sent = []
+
+    def reset(self):
+        pass
+
+    def act(self, obs):
+        action = torch.rand((1, 7)) * 0.2 - 0.1
+        RandomPolicy.sent.append(action)
+        return action
+
+
+def make_random_policy(num_envs, env):
+    return RandomPolicy()
+
+
+def test_a_sampling_policy_repeats_under_the_same_seed():
+    runs = []
+    for _ in range(2):
+        RandomPolicy.sent = []
+        torch.rand(3)  # move the global rng, as anything run before an evaluation would
+        evaluate.evaluate(f"{__name__}:make_random_policy", STARTS, [0, 4], 1, "physx_cpu", 3, seed=0, limit=1)
+        runs.append(torch.cat(RandomPolicy.sent))
+    assert len(runs[0]) == 6 and torch.equal(runs[0], runs[1])

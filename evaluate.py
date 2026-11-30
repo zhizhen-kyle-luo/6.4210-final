@@ -164,6 +164,9 @@ def evaluate(policy_spec, starts_path, noise_mm, num_envs, sim_backend, max_step
     rotations = sweep_rotations(len(starts["seeds"]), rot_deg, seed=[seed, int(round(rot_deg * 1000)), 1])[:n]
     for m in noise_mm:
         offsets = sweep_offsets(len(starts["seeds"]), m / 1000.0, seed=[seed, int(round(m * 1000))])[:n]
+        # a diffusion policy samples noise every replan; unseeded, rerunning one evaluation flipped about 20
+        # percent of its episodes. reproducible only for the same num_envs and backend
+        torch.manual_seed(seed)
         t0 = time.time()
         per_ep, per_step = {}, {}
         for b in range(0, n, num_envs):
