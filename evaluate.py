@@ -43,6 +43,7 @@ import torch
 from mani_skill.utils.geometry.rotation_conversions import quaternion_to_matrix
 from scipy.spatial.transform import Rotation as R
 
+import cuda_array_cache  # noqa: F401  stops a host memory leak in ManiSkill's GPU state access
 import noisy_env  # noqa: F401  registers PegInsertionSideNoisy-v1
 import start_states
 
