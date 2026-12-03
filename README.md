@@ -3,7 +3,7 @@
 MIT 6.4210 final project by Kyle Luo and Sut Naw. A residual trained with RL on top of a frozen Diffusion Policy inserts a peg in simulation when the hole pose it is given is wrong. With the hole position off by 6 mm, training the residual with that error raises its success from 78 to 98 percent.
 
 - [Report](report.pdf)
-- [Video](https://youtu.be/xMUyrm3in2Q)
+- [Video](https://youtu.be/EC8ptsGBcPY?si=RscyjRgDlitntMEx)
 
 ## Repository layout
 
